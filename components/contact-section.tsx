@@ -102,25 +102,25 @@ export function ContactSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5 }}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
+        className="surface-card p-6 md:p-8"
       >
         <header className="flex flex-col gap-2 text-center">
           <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-            <MailIcon className="h-5 w-5 text-primary-dark" />
+            <MailIcon className="h-5 w-5 text-primary-dark dark:text-primary" />
           </div>
-          <h2 className="font-heading text-2xl text-slate-900 md:text-3xl">Let&apos;s work together</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="font-heading text-2xl heading-text md:text-3xl">Let&apos;s work together</h2>
+          <p className="text-sm muted-text">
             Looking for a Java/Kotlin developer to build your backend, set up microservices, or integrate AI into your platform? Let&apos;s talk.
           </p>
         </header>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-4 md:grid-cols-2">
           <label className="flex flex-col gap-1.5">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Name</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Name</span>
             <input
               {...register("name", { required: "Name is required" })}
               placeholder="Your name"
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10"
+              className="contact-field"
             />
             {errors.name && (
               <span className="text-[0.65rem] text-red-500 flex items-center gap-1">
@@ -130,7 +130,7 @@ export function ContactSection() {
             )}
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Email</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Email</span>
             <input
               {...register("email", {
                 required: "Email is required",
@@ -141,7 +141,7 @@ export function ContactSection() {
               })}
               type="email"
               placeholder="you@company.com"
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10"
+              className="contact-field"
             />
             {errors.email && (
               <span className="text-[0.65rem] text-red-500 flex items-center gap-1">
@@ -151,12 +151,12 @@ export function ContactSection() {
             )}
           </label>
           <label className="flex flex-col gap-1.5 md:col-span-2">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Message</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Message</span>
             <textarea
               {...register("message", { required: "Message is required", minLength: { value: 10, message: "Message must be at least 10 characters" } })}
               placeholder="Tell me about your project, backend requirements, or the services you need."
               rows={4}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-primary/40 focus:bg-white focus:ring-2 focus:ring-primary/10 resize-none"
+              className="contact-field resize-none"
             />
             {errors.message && (
               <span className="text-[0.65rem] text-red-500 flex items-center gap-1">
@@ -170,7 +170,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 hover:shadow-lg dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary-light disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -189,7 +189,7 @@ export function ContactSection() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-700"
+                className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Message sent! I&apos;ll get back to you within 48 hours.
@@ -200,7 +200,7 @@ export function ContactSection() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col gap-2 rounded-lg bg-red-50 border border-red-200 px-4 py-2.5 text-xs text-red-700"
+                className="flex flex-col gap-2 rounded-lg bg-red-50 border border-red-200 px-4 py-2.5 text-xs text-red-700 dark:bg-red-950/40 dark:border-red-900/60 dark:text-red-300"
               >
                 <div className="flex items-center gap-2">
                   <AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />
@@ -217,7 +217,7 @@ export function ContactSection() {
           </div>
         </form>
 
-        <p className="mt-5 text-center text-[0.65rem] text-slate-400">
+        <p className="mt-5 text-center text-[0.65rem] muted-text">
           Open to Java/Kotlin backend, Spring Boot microservices, and cloud integration engagements.
         </p>
       </motion.div>
