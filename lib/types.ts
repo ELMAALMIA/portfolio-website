@@ -1,0 +1,140 @@
+export type Locale = "en" | "fr";
+
+export interface Experience {
+  company: string;
+  role: string;
+  location: string;
+  type: string;
+  period: string;
+  achievements: string[];
+  stack: string[];
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  highlights: string[];
+  tech: string[];
+  links: { label: string; href: string }[];
+  period?: string;
+  category?: "java" | "kotlin" | "ai" | "fullstack";
+}
+
+export interface Article {
+  title: string;
+  summary: string;
+  url: string;
+  views: number;
+  reads: number;
+  published: string;
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  issued?: string;
+  expiry?: string;
+  url?: string;
+  skills: string[];
+}
+
+export interface Education {
+  degree: string;
+  school: string;
+  period: string;
+  mention?: string;
+}
+
+export interface Content {
+  hero: {
+    name: string;
+    summary: string;
+    contact: { email: string; phone: string; location: string };
+    cvUrl: string;
+    socials: { label: string; href: string }[];
+  };
+  experiences: Experience[];
+  projects: Project[];
+  articles: Article[];
+  certifications: Certification[];
+  coreSkills: Record<string, string[]>;
+  technicalKnowledge: Record<string, string[]>;
+  education: Education[];
+  languages: string[];
+  interests: string;
+  ui: {
+    skip: string;
+    nav: {
+      experience: string;
+      projects: string;
+      skills: string;
+      certifications: string;
+      writing: string;
+      education: string;
+      contact: string;
+      toggle: string;
+      language: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      titleAccent: string;
+      taglineFirst: string;
+      taglineMiddle: string;
+      taglineEnd: string;
+      downloadCv: string;
+      viewCv: string;
+      stats: { label: string; value: string; description: string }[];
+    };
+    experience: { eyebrow: string; title: string; subtitle: string };
+    projects: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      categories: Record<"java" | "kotlin" | "ai" | "fullstack", string>;
+    };
+    skills: { eyebrow: string; title: string; subtitle: string; core: string; knowledge: string };
+    certifications: { eyebrow: string; title: string; subtitle: string; expires: string };
+    writing: { eyebrow: string; title: string; subtitle: string; views: string; reads: string; open: string };
+    education: { eyebrow: string; title: string; languages: string; interests: string };
+    contact: {
+      title: string;
+      subtitle: string;
+      name: string;
+      namePlaceholder: string;
+      nameRequired: string;
+      email: string;
+      emailPlaceholder: string;
+      emailRequired: string;
+      emailInvalid: string;
+      message: string;
+      messagePlaceholder: string;
+      messageRequired: string;
+      messageMin: string;
+      send: string;
+      sending: string;
+      success: string;
+      errorTitle: string;
+      errorHint: string;
+      footer: string;
+    };
+    footerRole: string;
+    cv: {
+      role: string;
+      profile: string;
+      skills: string;
+      knowledge: string;
+      experience: string;
+      projects: string;
+      education: string;
+      certAndLang: string;
+      languages: string;
+      certifications: string;
+      interests: string;
+      technologies: string;
+      print: string;
+      download: string;
+      back: string;
+    };
+  };
+}

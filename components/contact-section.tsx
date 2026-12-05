@@ -1,6 +1,6 @@
 "use client";
 
-import { hero } from "@/lib/data";
+import { useContent } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { MailIcon, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
@@ -13,6 +13,8 @@ type ContactForm = {
 };
 
 export function ContactSection() {
+  const { hero, ui } = useContent();
+  const t = ui.contact;
   const { register, handleSubmit, reset, formState: { errors } } = useForm<ContactForm>();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
@@ -108,18 +110,16 @@ export function ContactSection() {
           <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
             <MailIcon className="h-5 w-5 text-primary-dark dark:text-primary" />
           </div>
-          <h2 className="font-heading text-2xl heading-text md:text-3xl">Let&apos;s work together</h2>
-          <p className="text-sm muted-text">
-            Looking for a Java/Kotlin developer to build your backend, set up microservices, or integrate AI into your platform? Let&apos;s talk.
-          </p>
+          <h2 className="font-heading text-2xl heading-text md:text-3xl">{t.title}</h2>
+          <p className="text-sm muted-text">{t.subtitle}</p>
         </header>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-4 md:grid-cols-2">
           <label className="flex flex-col gap-1.5">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Name</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">{t.name}</span>
             <input
-              {...register("name", { required: "Name is required" })}
-              placeholder="Your name"
+              {...register("name", { required: t.nameRequired })}
+              placeholder={t.namePlaceholder}
               className="contact-field"
             />
             {errors.name && (
@@ -130,17 +130,17 @@ export function ContactSection() {
             )}
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Email</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">{t.email}</span>
             <input
               {...register("email", {
-                required: "Email is required",
+                required: t.emailRequired,
                 pattern: {
                   value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                  message: "Invalid email address"
+                  message: t.emailInvalid
                 }
               })}
               type="email"
-              placeholder="you@company.com"
+              placeholder={t.emailPlaceholder}
               className="contact-field"
             />
             {errors.email && (
@@ -151,10 +151,10 @@ export function ContactSection() {
             )}
           </label>
           <label className="flex flex-col gap-1.5 md:col-span-2">
-            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">Message</span>
+            <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">{t.message}</span>
             <textarea
-              {...register("message", { required: "Message is required", minLength: { value: 10, message: "Message must be at least 10 characters" } })}
-              placeholder="Tell me about your project, backend requirements, or the services you need."
+              {...register("message", { required: t.messageRequired, minLength: { value: 10, message: t.messageMin } })}
+              placeholder={t.messagePlaceholder}
               rows={4}
               className="contact-field resize-none"
             />
@@ -175,11 +175,11 @@ export function ContactSection() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Sending...
+                  {t.sending}
                 </>
               ) : (
                 <>
-                  Send message
+                  {t.send}
                   <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </>
               )}
@@ -192,7 +192,7 @@ export function ContactSection() {
                 className="flex items-center gap-2 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-700 dark:bg-emerald-950/40 dark:border-emerald-900/60 dark:text-emerald-300"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                Message sent! I&apos;ll get back to you within 48 hours.
+                {t.success}
               </motion.div>
             )}
 
@@ -204,10 +204,10 @@ export function ContactSection() {
               >
                 <div className="flex items-center gap-2">
                   <AlertCircle className="h-3.5 w-3.5 flex-shrink-0" />
-                  <span>Failed to send message.</span>
+                  <span>{t.errorTitle}</span>
                 </div>
                 <p className="text-[0.6rem] text-red-500 pl-5">
-                  Check the browser console for details. Or email me directly at{" "}
+                  {t.errorHint}{" "}
                   <a href={`mailto:${hero.contact.email}`} className="underline hover:text-red-800">
                     {hero.contact.email}
                   </a>
@@ -218,7 +218,7 @@ export function ContactSection() {
         </form>
 
         <p className="mt-5 text-center text-[0.65rem] muted-text">
-          Open to Java/Kotlin backend, Spring Boot microservices, and cloud integration engagements.
+          {t.footer}
         </p>
       </motion.div>
     </section>

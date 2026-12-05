@@ -3,6 +3,7 @@ import { Inter, Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { FloatingNav } from "@/components/floating-nav";
+import { LanguageProvider } from "@/lib/i18n";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,33 +24,43 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ayoub El Maalmi — Java/Kotlin Developer | AI Integrator | Spring Boot",
+  title: "Ayoub El Maalmi — Software Engineer | Java, Spring Boot, Angular",
   description:
-    "Portfolio of Ayoub El Maalmi — Fullstack Java/Kotlin Developer & AI Integrator building scalable backend services with Spring Boot, LLM orchestration, and cloud-native deployments.",
+    "Portfolio of Ayoub El Maalmi, Software Engineer at Cegedim in Rabat: Java and Spring Boot backends, Angular front ends, REST APIs, PostgreSQL, Docker and CI/CD.",
   openGraph: {
     type: "website",
     url: "https://ayoub.elmaalmi.com",
-    title: "Ayoub El Maalmi — Java/Kotlin Developer | AI Integrator | Spring Boot",
+    title: "Ayoub El Maalmi — Software Engineer | Java, Spring Boot, Angular",
     description:
-      "Fullstack Java/Kotlin Developer & AI Integrator specializing in Spring Boot backends, LLM-powered services, microservices, and cloud-native architecture.",
-    siteName: "Ayoub El Maalmi"
+      "Portfolio of Ayoub El Maalmi, Software Engineer at Cegedim in Rabat: Java and Spring Boot backends, Angular front ends, REST APIs, PostgreSQL, Docker and CI/CD.",
+    siteName: "Ayoub El Maalmi",
+    locale: "en_US",
+    alternateLocale: "fr_FR",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ayoub El Maalmi, Software Engineer" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ayoub El Maalmi — Software Engineer | Java, Spring Boot, Angular",
+    description:
+      "Portfolio of Ayoub El Maalmi, Software Engineer at Cegedim in Rabat: Java and Spring Boot backends, Angular front ends, REST APIs, PostgreSQL, Docker and CI/CD.",
+    images: ["/og.png"]
   },
   metadataBase: new URL("https://ayoub.elmaalmi.com"),
   keywords: [
+    "Software Engineer",
     "Java Developer",
-    "Kotlin Developer",
-    "AI Integrator",
-    "LLM Integration",
     "Spring Boot",
-    "Spring Framework",
+    "Angular",
     "Microservices",
     "REST API",
-    "Fullstack Developer",
+    "RabbitMQ",
+    "Flowable",
+    "PostgreSQL",
+    "Docker",
+    "CI/CD",
     "OCI",
-    "Cloud",
-    "Backend Engineer",
-    "OpenAI",
-    "AI Engineering"
+    "Rabat",
+    "Morocco"
   ],
   authors: [{ name: "Ayoub El Maalmi", url: "https://ayoub.elmaalmi.com" }],
   icons: {
@@ -62,9 +73,11 @@ const jsonLd = {
   "@type": "Person",
   name: "Ayoub El Maalmi",
   url: "https://ayoub.elmaalmi.com",
-  jobTitle: "Fullstack Java/Kotlin Developer & AI Integrator",
+  jobTitle: "Software Engineer",
+  worksFor: { "@type": "Organization", name: "Cegedim" },
   description:
-    "Fullstack Java/Kotlin Developer & AI Integrator building backend services with Spring Boot, LLM orchestration, microservices, and cloud-native deployments.",
+    "Portfolio of Ayoub El Maalmi, Software Engineer at Cegedim in Rabat: Java and Spring Boot backends, Angular front ends, REST APIs, PostgreSQL, Docker and CI/CD.",
+  image: "https://ayoub.elmaalmi.com/photo.jpg",
   email: "elmaalmiayoub@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -78,16 +91,16 @@ const jsonLd = {
   ],
   knowsAbout: [
     "Java",
-    "Kotlin",
     "Spring Boot",
-    "AI Integration",
-    "LLM APIs",
-    "OpenAI",
+    "Angular",
+    "TypeScript",
     "Microservices",
     "REST APIs",
+    "RabbitMQ",
+    "Flowable",
     "PostgreSQL",
-    "OCI",
     "Docker",
+    "OCI",
     "Hexagonal Architecture"
   ]
 };
@@ -103,14 +116,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="grid-pattern bg-[hsl(222,47%,6%)]">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-6 focus:py-3 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:outline-none"
-          >
-            Skip to main content
-          </a>
-          <FloatingNav />
-          {children}
+          <LanguageProvider>
+            <FloatingNav />
+            {children}
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

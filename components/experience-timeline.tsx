@@ -1,28 +1,26 @@
 "use client";
 
-import { experiences } from "@/lib/data";
+import { useContent } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
 
 export function ExperienceTimeline() {
+  const { experiences, ui } = useContent();
+
   return (
     <section id="experience" className="relative mx-auto mt-16 w-full max-w-5xl px-6 md:px-8">
       <header className="mb-10 flex flex-col gap-2">
         <span className="code-text flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-primary">
-          <Briefcase className="h-4 w-4" /> Experience
+          <Briefcase className="h-4 w-4" /> {ui.experience.eyebrow}
         </span>
-        <h2 className="font-heading text-3xl text-white md:text-4xl">
-          Building Java services in production environments
-        </h2>
-        <p className="max-w-2xl text-sm text-slate-400">
-          From microservices at Oracle to Kotlin multiplatform at 2SIS — shipping reliable backend systems with Spring Boot, cloud infrastructure, and CI/CD.
-        </p>
+        <h2 className="font-heading text-3xl text-white md:text-4xl">{ui.experience.title}</h2>
+        <p className="max-w-2xl text-sm text-slate-400">{ui.experience.subtitle}</p>
       </header>
 
       <div className="relative space-y-6 border-l border-slate-800/40 pl-8">
         {experiences.map((experience, index) => (
           <motion.article
-            key={`${experience.company}-${experience.period}`}
+            key={experience.company}
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.3 }}

@@ -1,10 +1,12 @@
 "use client";
 
-import { education } from "@/lib/data";
+import { useContent } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
 
 export function EducationTimeline() {
+  const { education, languages, interests, ui } = useContent();
+
   return (
     <section id="education" className="mx-auto mt-24 w-full max-w-5xl px-6 md:px-8">
       <motion.div
@@ -19,8 +21,8 @@ export function EducationTimeline() {
             <GraduationCap className="h-4 w-4 text-primary" />
           </div>
           <div>
-            <p className="code-text text-[0.65rem] uppercase tracking-[0.2em] text-primary/70">Education</p>
-            <h2 className="font-heading text-xl text-white">Academic background</h2>
+            <p className="code-text text-[0.65rem] uppercase tracking-[0.2em] text-primary/70">{ui.education.eyebrow}</p>
+            <h2 className="font-heading text-xl text-white">{ui.education.title}</h2>
           </div>
         </header>
 
@@ -37,6 +39,23 @@ export function EducationTimeline() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div>
+            <h3 className="code-text mb-2 text-[0.65rem] uppercase tracking-[0.15em] text-slate-400">{ui.education.languages}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {languages.map((language) => (
+                <span key={language} className="code-text rounded-md border border-slate-700/40 bg-slate-800/40 px-2.5 py-1 text-xs text-slate-300">
+                  {language}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3 className="code-text mb-2 text-[0.65rem] uppercase tracking-[0.15em] text-slate-400">{ui.education.interests}</h3>
+            <p className="text-sm text-slate-300">{interests}</p>
+          </div>
         </div>
       </motion.div>
     </section>

@@ -10,8 +10,8 @@ const codeLines = [
   { text: "private UserService userService;", color: "text-slate-400", indent: 1 },
   { text: "", color: "", indent: 0 },
   { text: "@GetMapping(\"/api/users\")", color: "text-accent", indent: 1 },
-  { text: "fun getUsers(): List<User> {", color: "text-slate-300", indent: 1 },
-  { text: "return userService.findAll()", color: "text-slate-400", indent: 2 },
+  { text: "public List<User> getUsers() {", color: "text-slate-300", indent: 1 },
+  { text: "return userService.findAll();", color: "text-slate-400", indent: 2 },
   { text: "}", color: "text-slate-500", indent: 1 },
   { text: "}", color: "text-slate-500", indent: 0 },
 ];
@@ -19,7 +19,7 @@ const codeLines = [
 const techStack = [
   { name: "Java", x: 16, y: 270, color: "#F59E0B" },
   { name: "Spring", x: 100, y: 270, color: "#22C55E" },
-  { name: "Kotlin", x: 200, y: 270, color: "#7C3AED" },
+  { name: "Angular", x: 200, y: 270, color: "#7C3AED" },
   { name: "OCI", x: 290, y: 270, color: "#EF4444" },
 ];
 
@@ -31,7 +31,7 @@ export function HeroVisual() {
         <div className="h-3 w-3 rounded-full bg-red-500/60" />
         <div className="h-3 w-3 rounded-full bg-yellow-500/60" />
         <div className="h-3 w-3 rounded-full bg-green-500/60" />
-        <span className="ml-3 code-text text-[0.65rem] text-slate-500">Application.kt</span>
+        <span className="ml-3 code-text text-[0.65rem] text-slate-500">Application.java</span>
       </div>
 
       {/* Code area */}
