@@ -1,0 +1,10 @@
+[Unit]
+Description=Deploy ayoub.elmaalmi.com from GitHub (production branch, updated by CI)
+Requires=docker.service
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ayoub-deploy.sh
+TimeoutStartSec=900

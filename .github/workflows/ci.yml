@@ -1,0 +1,55 @@
+name: CI
+
+# Every pull request and every push to main: build the production image and check that the page answers.
+# On main only, when it passes: move the "production" branch to this commit; the VPS deploys that branch.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the deploy script syntax
+        run: bash -n deploy/ayoub-deploy.sh
+      - name: Build the production image (same Dockerfile as the server)
+        run: docker build -t portfolio:ci .
+      - name: Start it and check that the page answers
+        run: |
+          docker run -d --name ci -p 3000:3000 portfolio:ci
+          for i in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:3000/ && break; sleep 2; done
+          curl -fsS -o /dev/null -w "/ %{http_code}\n" http://127.0.0.1:3000/
+      - name: Show the logs on failure
+        if: failure()
+        run: docker logs ci || true
+
+  promote:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: promote-production
+      cancel-in-progress: false
+    permissions:
+      contents: write          # to update the "production" branch
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Move production to this commit
+        run: |
+          # fast-forward only: an older run can never move production backwards
+          git push origin "${GITHUB_SHA}:refs/heads/production"
+          echo "production -> ${GITHUB_SHA}"

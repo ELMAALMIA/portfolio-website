@@ -2,7 +2,8 @@
 const nextConfig = {
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : 'export',
   images: {
-    unoptimized: process.env.BUILD_STANDALONE !== 'true',
+    // the page uses no next/image: the image optimization service stays off (it has had security flaws)
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

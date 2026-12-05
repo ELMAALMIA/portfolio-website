@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new version of ayoub.elmaalmi.com every 2 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=2min
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

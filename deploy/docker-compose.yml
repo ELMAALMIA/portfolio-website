@@ -1,0 +1,24 @@
+# ayoub.elmaalmi.com on the VPS, behind the shared Nginx proxy (network "webnet"). No port is published.
+# The image is built and tagged by ayoub-deploy.sh.
+name: ayoub-portfolio
+
+services:
+  portfolio:
+    image: ayoub-portfolio:current
+    container_name: portfolio-app
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks:
+      - webnet
+
+networks:
+  webnet:
+    external: true
