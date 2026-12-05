@@ -14,7 +14,13 @@ const articleFacts: Omit<Article, "summary">[] = [
 ];
 
 const certifications: Certification[] = [
-  { title: "Oracle Certified Professional: Java SE 17 Developer", issuer: "Oracle", skills: ["Java 17", "OCP"] },
+  {
+    title: "Oracle Certified Professional: Java SE 17 Developer",
+    issuer: "Oracle",
+    issued: "Mar 2026",
+    url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=061EA44AEEEA600B9806FEEB3E93391223C9D9E7C80B6F5B939AC59257EFC06C",
+    skills: ["Java 17", "OCP", "Streams", "Concurrency", "Modules", "Records"]
+  },
   {
     title: "Oracle Cloud Infrastructure 2024 Certified Foundations Associate",
     issuer: "Oracle",

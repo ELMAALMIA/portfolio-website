@@ -133,7 +133,16 @@ export function CvSheet() {
 
         <Section title={ui.cv.certAndLang}>
           <Line label={ui.cv.languages} values={languages} />
-          <Line label={ui.cv.certifications} values={certifications.slice(0, 3).map((c) => c.title)} />
+          <p>
+            <strong>{ui.cv.certifications} :</strong>{" "}
+            {certifications.slice(0, 3).map((c, i) => (
+              <span key={c.title}>
+                {i > 0 && ", "}
+                {c.url ? <a href={c.url}>{c.title}</a> : c.title}
+                {c.issued && ` (${c.issued.slice(-4)})`}
+              </span>
+            ))}
+          </p>
         </Section>
 
         <Section title={ui.cv.interests}>

@@ -2,7 +2,7 @@
 
 import { useContent } from "@/lib/i18n";
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
 
 export function Certifications() {
   const { certifications, ui } = useContent();
@@ -43,6 +43,18 @@ export function Certifications() {
                 </span>
               ))}
             </div>
+            {cert.url && (
+              <a
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${ui.certifications.verify} : ${cert.title}`}
+                className="mt-3 inline-flex items-center gap-1.5 border-t border-slate-800/40 pt-3 text-xs font-medium text-primary transition hover:text-primary-light"
+              >
+                {ui.certifications.verify}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </motion.article>
         ))}
       </div>

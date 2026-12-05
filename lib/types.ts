@@ -94,7 +94,7 @@ export interface Content {
       categories: Record<"java" | "kotlin" | "ai" | "fullstack", string>;
     };
     skills: { eyebrow: string; title: string; subtitle: string; core: string; knowledge: string };
-    certifications: { eyebrow: string; title: string; subtitle: string; expires: string };
+    certifications: { eyebrow: string; title: string; subtitle: string; expires: string; verify: string };
     writing: { eyebrow: string; title: string; subtitle: string; views: string; reads: string; open: string };
     education: { eyebrow: string; title: string; languages: string; interests: string };
     contact: {

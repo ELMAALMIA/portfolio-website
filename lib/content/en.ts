@@ -271,6 +271,7 @@ export const en: Content = {
       eyebrow: "Certifications",
       title: "Validated expertise in Java and cloud",
       subtitle: "Credentials backing my Java, cloud and software engineering skills.",
+      verify: "Verify",
       expires: "Expires"
     },
     writing: {
