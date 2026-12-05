@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     "Portfolio of Ayoub El Maalmi — Fullstack Java/Kotlin Developer & AI Integrator building scalable backend services with Spring Boot, LLM orchestration, and cloud-native deployments.",
   openGraph: {
     type: "website",
-    url: "https://ayoubelmaalmi.dev",
+    url: "https://ayoub.elmaalmi.com",
     title: "Ayoub El Maalmi — Java/Kotlin Developer | AI Integrator | Spring Boot",
     description:
       "Fullstack Java/Kotlin Developer & AI Integrator specializing in Spring Boot backends, LLM-powered services, microservices, and cloud-native architecture.",
     siteName: "Ayoub El Maalmi"
   },
-  metadataBase: new URL("https://ayoubelmaalmi.dev"),
+  metadataBase: new URL("https://ayoub.elmaalmi.com"),
   keywords: [
     "Java Developer",
     "Kotlin Developer",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     "OpenAI",
     "AI Engineering"
   ],
-  authors: [{ name: "Ayoub El Maalmi", url: "https://ayoubelmaalmi.dev" }],
+  authors: [{ name: "Ayoub El Maalmi", url: "https://ayoub.elmaalmi.com" }],
   icons: {
     icon: "/favicon.ico"
   }
@@ -61,7 +61,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Ayoub El Maalmi",
-  url: "https://ayoubelmaalmi.dev",
+  url: "https://ayoub.elmaalmi.com",
   jobTitle: "Fullstack Java/Kotlin Developer & AI Integrator",
   description:
     "Fullstack Java/Kotlin Developer & AI Integrator building backend services with Spring Boot, LLM orchestration, microservices, and cloud-native deployments.",

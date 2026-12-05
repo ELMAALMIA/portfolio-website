@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ayoubelmaalmi.dev/sitemap.xml
+Sitemap: https://ayoub.elmaalmi.com/sitemap.xml
