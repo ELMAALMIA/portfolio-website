@@ -91,6 +91,20 @@ export const en: Content = {
       category: "java"
     },
     {
+      title: "minispring — Spring Internals from Scratch",
+      period: "2026",
+      description:
+        "A dependency injection container written from scratch in Java 21 to make Spring’s machinery visible. A learning project, not a Spring replacement.",
+      highlights: [
+        "Component scanning, constructor injection, scopes, lifecycle callbacks, application events and proxy-based @Transactional.",
+        "Conditional auto-configuration in a separate module, with no runtime dependency beyond the JDK.",
+        "129 tests with coverage gates, CI with SonarCloud and a side-by-side comparison with Spring Boot."
+      ],
+      tech: shared.tech.minispring,
+      links: [{ label: "Source code", href: shared.links.minispring }],
+      category: "java"
+    },
+    {
       title: "Morocco Tourism App",
       period: "2025",
       description:
@@ -116,6 +130,20 @@ export const en: Content = {
       ],
       tech: shared.tech.testing,
       links: [{ label: "Source code", href: shared.links.testing }],
+      category: "java"
+    },
+    {
+      title: "Security API with Apache Shiro",
+      period: "2026",
+      description:
+        "A demonstration of Apache Shiro 2 integrated with Spring Boot 3, without shiro-web or Spring Security.",
+      highlights: [
+        "Session-based authentication and role-based authorisation.",
+        "Account lockout, rate limiting, audit logging and security response headers.",
+        "Automated tests, Docker image and CI with GitHub Actions."
+      ],
+      tech: shared.tech.shiro,
+      links: [{ label: "Source code", href: shared.links.shiro }],
       category: "java"
     },
     {
@@ -212,7 +240,7 @@ export const en: Content = {
     "Languages & Frameworks": shared.skills.languages,
     "Databases & Storage": shared.skills.storage,
     "Cloud & Platforms": ["AWS", "Cloud Fundamentals", "Terraform (IaC)"],
-    Concepts: ["Agile/Scrum", "Microservices", "Hexagonal Architecture", "Responsive Design"]
+    Concepts: ["Agile/Scrum", "Microservices", "Domain-Driven Design", "Hexagonal Architecture", "Responsive Design"]
   },
   education: [
     { degree: "Master's Degree in Software Quality Engineering (Bac+5)", school: "USMBA, Fez, Morocco", period: "2023 – 2025", mention: "Graduated with honours" },
@@ -243,6 +271,7 @@ export const en: Content = {
       taglineEnd: "event-driven services and cloud deployments. Reliable software with clean code and measurable impact.",
       downloadCv: "Download CV",
       viewCv: "Online CV",
+      verifyCert: "Verify",
       stats: [
         { label: "Current stack", value: "Java · Spring Boot · Angular", description: "Microservices, REST APIs and event-driven design" },
         { label: "Experience", value: "Cegedim · Oracle · 2SIS", description: "E-signature, OCI automation, payments" },

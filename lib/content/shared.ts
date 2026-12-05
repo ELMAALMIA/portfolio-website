@@ -18,6 +18,7 @@ const certifications: Certification[] = [
     title: "Oracle Certified Professional: Java SE 17 Developer",
     issuer: "Oracle",
     issued: "Mar 2026",
+    featured: true,
     url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=061EA44AEEEA600B9806FEEB3E93391223C9D9E7C80B6F5B939AC59257EFC06C",
     skills: ["Java 17", "OCP", "Streams", "Concurrency", "Modules", "Records"]
   },
@@ -54,10 +55,10 @@ export const shared = {
   articles: (summaries: string[]): Article[] => articleFacts.map((a, i) => ({ ...a, summary: summaries[i] })),
   certifications,
   skills: {
-    backend: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "REST APIs", "Microservices"],
+    backend: ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "REST APIs", "Microservices", "Apache Shiro", "Keycloak", "Gravitee"],
     frontend: ["Angular", "TypeScript", "RxJS", "HTML5", "CSS3", "Tailwind CSS"],
     databases: ["PostgreSQL", "MySQL", "Oracle Database", "MongoDB"],
-    devops: ["Git", "Docker", "Jenkins", "CI/CD", "JUnit", "Mockito", "OCI"],
+    devops: ["Git", "Docker", "Kubernetes", "Jenkins", "CI/CD", "JUnit", "Mockito", "OCI"],
     languages: ["Python", "FastAPI", "React", "React Native", "Kotlin"],
     storage: ["Firebase", "Redis"]
   },
@@ -69,6 +70,8 @@ export const shared = {
     fleche: ["Java", "AWS", "REST APIs", "MySQL", "JWT"]
   },
   tech: {
+    minispring: ["Java", "Dependency Injection", "Reflection API", "Dynamic Proxies", "Maven", "GitHub Actions", "SonarCloud"],
+    shiro: ["Java", "Spring Boot", "Apache Shiro", "RBAC", "JUnit", "Docker", "GitHub Actions"],
     javaForEveryone: ["Java", "Spring Boot", "Spring Security", "PostgreSQL", "Docker", "GitHub Actions", "Nginx", "JavaScript"],
     tourism: ["Java", "Spring Boot", "REST APIs", "PostgreSQL", "Python", "FastAPI", "LLM APIs", "React", "Docker", "Nginx"],
     testing: ["Java", "Reflection API", "Annotations", "Maven", "Design Patterns", "CI/CD"],
@@ -79,6 +82,8 @@ export const shared = {
     supply: ["Laravel", "PHP", "MySQL", "jQuery", "JavaScript"]
   },
   links: {
+    minispring: "https://github.com/ELMAALMIA/minispring",
+    shiro: "https://github.com/ELMAALMIA/spring-boot-App-Sec-Shiro-API",
     javaForEveryone: "https://java-for-everyone.cloud/",
     tourism: "https://assad-tourist-app-mvp.vercel.app/",
     testing: "https://github.com/ELMAALMIA/Simple-Test-Framework-",

@@ -91,6 +91,20 @@ export const fr: Content = {
       category: "java"
     },
     {
+      title: "minispring — Les mécanismes de Spring réécrits",
+      period: "2026",
+      description:
+        "Un conteneur d’injection de dépendances écrit de zéro en Java 21 pour rendre visibles les mécanismes de Spring. Un projet pédagogique, pas un remplaçant de Spring.",
+      highlights: [
+        "Scan des composants, injection par constructeur, portées, cycle de vie, événements et @Transactional par proxy.",
+        "Auto-configuration conditionnelle dans un module séparé, sans dépendance d’exécution en dehors du JDK.",
+        "129 tests avec seuils de couverture, CI avec SonarCloud et comparaison côte à côte avec Spring Boot."
+      ],
+      tech: shared.tech.minispring,
+      links: [{ label: "Code source", href: shared.links.minispring }],
+      category: "java"
+    },
+    {
       title: "Application Touristique Maroc",
       period: "2025",
       description:
@@ -116,6 +130,20 @@ export const fr: Content = {
       ],
       tech: shared.tech.testing,
       links: [{ label: "Code source", href: shared.links.testing }],
+      category: "java"
+    },
+    {
+      title: "API sécurisée avec Apache Shiro",
+      period: "2026",
+      description:
+        "Démonstration de l’intégration d’Apache Shiro 2 avec Spring Boot 3, sans shiro-web ni Spring Security.",
+      highlights: [
+        "Authentification par session et autorisation par rôles.",
+        "Verrouillage de compte, limitation de débit, journal d’audit et en-têtes de sécurité.",
+        "Tests automatisés, image Docker et CI avec GitHub Actions."
+      ],
+      tech: shared.tech.shiro,
+      links: [{ label: "Code source", href: shared.links.shiro }],
       category: "java"
     },
     {
@@ -212,7 +240,7 @@ export const fr: Content = {
     "Langages et frameworks": shared.skills.languages,
     "Bases de données et stockage": shared.skills.storage,
     "Cloud et plateformes": ["AWS", "Fondamentaux du Cloud", "Terraform (IaC)"],
-    Concepts: ["Agile/Scrum", "Microservices", "Architecture hexagonale", "Responsive Design"]
+    Concepts: ["Agile/Scrum", "Microservices", "Domain-Driven Design", "Architecture hexagonale", "Responsive Design"]
   },
   education: [
     { degree: "Master Qualité du Logiciel (MQL) (Bac+5)", school: "USMBA, Fès, Maroc", period: "2023 – 2025", mention: "Obtenu avec mention" },
@@ -243,6 +271,7 @@ export const fr: Content = {
       taglineEnd: "services orientés événements et déploiements cloud. Des logiciels fiables, un code propre et un impact mesurable.",
       downloadCv: "Télécharger le CV",
       viewCv: "CV en ligne",
+      verifyCert: "Vérifier",
       stats: [
         { label: "Stack actuelle", value: "Java · Spring Boot · Angular", description: "Microservices, APIs REST et architecture orientée événements" },
         { label: "Expérience", value: "Cegedim · Oracle · 2SIS", description: "Signature électronique, automatisation OCI, paiements" },

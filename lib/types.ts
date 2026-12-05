@@ -35,6 +35,8 @@ export interface Certification {
   issued?: string;
   expiry?: string;
   url?: string;
+  /** also shown at the top of the page */
+  featured?: boolean;
   skills: string[];
 }
 
@@ -84,6 +86,7 @@ export interface Content {
       taglineEnd: string;
       downloadCv: string;
       viewCv: string;
+      verifyCert: string;
       stats: { label: string; value: string; description: string }[];
     };
     experience: { eyebrow: string; title: string; subtitle: string };

@@ -1,0 +1,60 @@
+/* Titles and descriptions for search engines and link previews, one set per language. */
+import type { Metadata } from "next";
+import type { Locale } from "@/lib/types";
+
+export const siteUrl = "https://ayoub.elmaalmi.com";
+
+export const homePaths: Record<Locale, string> = { en: "/", fr: "/fr" };
+
+export const jobTitles: Record<Locale, string> = { en: "Software Engineer", fr: "Ingénieur Logiciel" };
+
+const titles: Record<Locale, string> = {
+  en: "Ayoub El Maalmi — Software Engineer | Java, Spring Boot, Angular",
+  fr: "Ayoub El Maalmi — Ingénieur Logiciel | Java, Spring Boot, Angular"
+};
+
+export const descriptions: Record<Locale, string> = {
+  en: "Portfolio of Ayoub El Maalmi, Software Engineer at Cegedim in Rabat and Oracle Certified Java SE 17 Developer: Java and Spring Boot backends, Angular, Docker and CI/CD.",
+  fr: "Portfolio d’Ayoub El Maalmi, ingénieur logiciel chez Cegedim à Rabat, certifié Oracle Java SE 17 : backends Java et Spring Boot, Angular, Docker et CI/CD."
+};
+
+const keywords: Record<Locale, string[]> = {
+  en: ["Software Engineer", "Java Developer", "Spring Boot", "Angular", "Microservices", "REST API", "OCP Java 17", "Keycloak", "Kubernetes", "Docker", "CI/CD", "Rabat", "Morocco"],
+  fr: ["Ingénieur logiciel", "Développeur Java", "Spring Boot", "Angular", "Microservices", "API REST", "OCP Java 17", "Keycloak", "Kubernetes", "Docker", "CI/CD", "Rabat", "Maroc"]
+};
+
+/** What every page of one language shares. */
+export function siteMetadata(locale: Locale): Metadata {
+  return {
+    metadataBase: new URL(siteUrl),
+    title: titles[locale],
+    description: descriptions[locale],
+    keywords: keywords[locale],
+    openGraph: {
+      type: "website",
+      url: `${siteUrl}${homePaths[locale]}`,
+      title: titles[locale],
+      description: descriptions[locale],
+      siteName: "Ayoub El Maalmi",
+      locale: locale === "fr" ? "fr_FR" : "en_US",
+      alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ayoub El Maalmi, Software Engineer" }]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titles[locale],
+      description: descriptions[locale],
+      images: ["/og.png"]
+    },
+    authors: [{ name: "Ayoub El Maalmi", url: siteUrl }],
+    icons: { icon: "/favicon.ico" }
+  };
+}
+
+/** Tells search engines that the two home pages are the same page in two languages. */
+export function homeAlternates(locale: Locale): Metadata["alternates"] {
+  return {
+    canonical: homePaths[locale],
+    languages: { en: homePaths.en, fr: homePaths.fr, "x-default": homePaths.en }
+  };
+}

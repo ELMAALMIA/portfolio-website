@@ -7,12 +7,13 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useContent } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { homePaths } from "@/lib/site-metadata";
 
 const sectionIds = ["experience", "projects", "skills", "certifications", "articles", "education", "contact"] as const;
 
 export function FloatingNav() {
   const pathname = usePathname();
-  const { ui } = useContent();
+  const { ui, locale } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -54,7 +55,7 @@ export function FloatingNav() {
           scrolled ? "border border-slate-800/50 bg-slate-950/80 backdrop-blur-xl shadow-lg" : "bg-transparent"
         )}
       >
-        <Link href="/" className="code-text text-sm tracking-wider text-primary hover:text-primary-light transition-colors">
+        <Link href={homePaths[locale]} className="code-text text-sm tracking-wider text-primary hover:text-primary-light transition-colors">
           AEM
         </Link>
 

@@ -9,7 +9,7 @@ import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { AnimatedDivider } from "@/components/animated-divider";
 
-export default function Home() {
+export function HomePage() {
   return (
     <main id="main-content" className="relative flex flex-col gap-16 pb-12">
       <Hero />

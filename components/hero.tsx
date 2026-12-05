@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, ArrowUpRight, Download, Code2, FileText } from "lucide-react";
+import { Mail, MapPin, Phone, ArrowUpRight, Download, Code2, FileText, BadgeCheck } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { useContent } from "@/lib/i18n";
 
@@ -22,7 +22,8 @@ const outlineButton =
   "group inline-flex items-center gap-2 rounded-lg border border-slate-700/60 bg-slate-900/40 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-primary/40 hover:text-white";
 
 export function Hero() {
-  const { hero, ui } = useContent();
+  const { hero, ui, certifications, locale } = useContent();
+  const featured = certifications.find((cert) => cert.featured && cert.url);
 
   return (
     <section className="relative flex min-h-[92vh] flex-col justify-center overflow-hidden">
@@ -33,7 +34,7 @@ export function Hero() {
         className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 pt-24 md:px-10 lg:pt-28"
       >
         {/* Top badge */}
-        <motion.div variants={item} className="flex items-center gap-3">
+        <motion.div variants={item} className="flex flex-wrap items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
             <Code2 className="h-5 w-5 text-primary" />
           </div>
@@ -41,6 +42,21 @@ export function Hero() {
             <p className="code-text text-xs uppercase tracking-[0.3em] text-primary">{hero.name}</p>
             <p className="text-xs text-slate-400">{ui.hero.badge}</p>
           </div>
+          {featured && (
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3.5 py-2 text-xs text-slate-200 transition hover:border-primary/60 hover:shadow-glow sm:ml-auto"
+            >
+              <BadgeCheck className="h-4 w-4 flex-shrink-0 text-primary" />
+              <span className="font-medium">{featured.title}</span>
+              <span className="inline-flex items-center gap-0.5 font-semibold text-primary">
+                {ui.hero.verifyCert}
+                <ArrowUpRight className="h-3 w-3" />
+              </span>
+            </a>
+          )}
         </motion.div>
 
         <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
@@ -83,7 +99,7 @@ export function Hero() {
                 <Download className="h-4 w-4" />
                 {ui.hero.downloadCv}
               </a>
-              <a href="/cv" className={outlineButton}>
+              <a href={`/cv?lang=${locale}`} className={outlineButton}>
                 <FileText className="h-4 w-4" />
                 {ui.hero.viewCv}
               </a>

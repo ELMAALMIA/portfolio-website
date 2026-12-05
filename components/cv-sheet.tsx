@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Download, Printer } from "lucide-react";
 import { useContent } from "@/lib/i18n";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { homePaths } from "@/lib/site-metadata";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -23,12 +24,12 @@ function Line({ label, values }: { label: string; values: string[] }) {
 }
 
 export function CvSheet() {
-  const { hero, ui, experiences, projects, education, certifications, coreSkills, technicalKnowledge, languages, interests } = useContent();
+  const { hero, ui, locale, experiences, projects, education, certifications, coreSkills, technicalKnowledge, languages, interests } = useContent();
 
   return (
     <div className="cv-page">
       <div className="cv-toolbar">
-        <Link href="/" className="cv-tool">
+        <Link href={homePaths[locale]} className="cv-tool">
           <ArrowLeft className="h-4 w-4" /> {ui.cv.back}
         </Link>
         <div className="flex items-center gap-2">
