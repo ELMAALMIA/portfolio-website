@@ -23,6 +23,12 @@ const keywords: Record<Locale, string[]> = {
   fr: ["Ingénieur logiciel", "Développeur Java", "Spring Boot", "Angular", "Microservices", "API REST", "OCP Java 17", "Keycloak", "Kubernetes", "Docker", "CI/CD", "Rabat", "Maroc"]
 };
 
+/** One share image per language (title text is part of the picture). */
+const shareImages: Record<Locale, { url: string; alt: string }> = {
+  en: { url: "/og.png", alt: "Ayoub El Maalmi, Software Engineer" },
+  fr: { url: "/og-fr.png", alt: "Ayoub El Maalmi, Ingénieur Logiciel" }
+};
+
 /** What every page of one language shares. */
 export function siteMetadata(locale: Locale): Metadata {
   return {
@@ -38,13 +44,13 @@ export function siteMetadata(locale: Locale): Metadata {
       siteName: "Ayoub El Maalmi",
       locale: locale === "fr" ? "fr_FR" : "en_US",
       alternateLocale: locale === "fr" ? "en_US" : "fr_FR",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ayoub El Maalmi, Software Engineer" }]
+      images: [{ ...shareImages[locale], width: 1200, height: 630 }]
     },
     twitter: {
       card: "summary_large_image",
       title: titles[locale],
       description: descriptions[locale],
-      images: ["/og.png"]
+      images: [shareImages[locale].url]
     },
     authors: [{ name: "Ayoub El Maalmi", url: siteUrl }],
     icons: { icon: "/favicon.ico" }

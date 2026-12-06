@@ -22,6 +22,7 @@ test.describe("home page", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Ingénieur Logiciel");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og-fr\.png$/);
   });
 
   test("switches language and remembers the choice", async ({ page }) => {
