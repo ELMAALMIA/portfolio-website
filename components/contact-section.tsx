@@ -10,6 +10,8 @@ type ContactForm = {
   name: string;
   email: string;
   message: string;
+  /** trap: hidden from people, filled in by robots */
+  website: string;
 };
 
 export function ContactSection() {
@@ -20,6 +22,14 @@ export function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
 
   const onSubmit = async (data: ContactForm) => {
+    // a robot gets the usual confirmation, and nothing is sent
+    if (data.website) {
+      setSubmitStatus("success");
+      reset();
+      setTimeout(() => setSubmitStatus(null), 5000);
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitStatus(null);
 
@@ -62,7 +72,6 @@ export function ContactSection() {
         reply_to: data.email,
         email: data.email,
       };
-      console.log("templateParams", templateParams);
 
       if (process.env.NODE_ENV === "development") {
         console.log("Sending with params:", templateParams);
@@ -115,6 +124,12 @@ export function ContactSection() {
         </header>
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label>
+              Website
+              <input {...register("website")} type="text" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
           <label className="flex flex-col gap-1.5">
             <span className="code-text text-[0.65rem] uppercase tracking-[0.15em] muted-text">{t.name}</span>
             <input
