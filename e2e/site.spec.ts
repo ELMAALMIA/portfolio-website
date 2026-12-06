@@ -57,6 +57,37 @@ test.describe("home page", () => {
   });
 });
 
+test.describe("terminal", () => {
+  test("answers commands from the page content", async ({ page }) => {
+    await open(page, "/");
+    const terminal = page.locator("#terminal");
+    const input = terminal.getByRole("textbox", { name: "Type a command" });
+    const screen = terminal.getByRole("log");
+
+    await input.fill("projects");
+    await input.press("Enter");
+    await expect(screen).toContainText("Java for Everyone");
+
+    await input.fill("nonsense");
+    await input.press("Enter");
+    await expect(screen).toContainText("command not found: nonsense");
+
+    await input.press("ArrowUp");
+    await expect(input).toHaveValue("nonsense");
+
+    await terminal.getByRole("button", { name: "clear", exact: true }).click();
+    await expect(screen).not.toContainText("Java for Everyone");
+  });
+
+  test("speaks French on the French page", async ({ page }) => {
+    await open(page, "/fr");
+    const terminal = page.locator("#terminal");
+    await terminal.getByRole("button", { name: "skills", exact: true }).click();
+    await expect(terminal.getByRole("log")).toContainText("Backend");
+    await expect(terminal.getByRole("textbox", { name: "Saisir une commande" })).toBeVisible();
+  });
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

@@ -308,6 +308,27 @@ export const en: Content = {
       verify: "Verify",
       expires: "Expires"
     },
+    terminal: {
+      eyebrow: "Terminal",
+      title: "Ask the portfolio",
+      subtitle: "A small command line over the same content as this page. Type help, or tap a command.",
+      inputLabel: "Type a command",
+      welcome: "Welcome. Type help to see what I can answer.",
+      unknown: "command not found: {cmd}. Type help.",
+      hire: "Permission granted. Say hello: {email}",
+      cvHint: "CV (PDF): {url}",
+      commands: {
+        help: "list the commands",
+        whoami: "who I am",
+        experience: "where I have worked",
+        projects: "what I have built",
+        skills: "what I work with",
+        certs: "my certifications",
+        contact: "how to reach me",
+        cv: "where to download my CV",
+        clear: "empty the screen"
+      }
+    },
     recommendations: {
       eyebrow: "Recommendations",
       title: "What people I worked with say",

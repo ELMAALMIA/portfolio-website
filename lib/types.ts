@@ -113,6 +113,17 @@ export interface Content {
     };
     skills: { eyebrow: string; title: string; subtitle: string; core: string; knowledge: string };
     certifications: { eyebrow: string; title: string; subtitle: string; expires: string; verify: string };
+    terminal: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      inputLabel: string;
+      welcome: string;
+      unknown: string;
+      hire: string;
+      cvHint: string;
+      commands: Record<"help" | "whoami" | "experience" | "projects" | "skills" | "certs" | "contact" | "cv" | "clear", string>;
+    };
     recommendations: { eyebrow: string; title: string; subtitle: string; source: string };
     writing: { eyebrow: string; title: string; subtitle: string; views: string; reads: string; open: string };
     education: { eyebrow: string; title: string; languages: string; interests: string };

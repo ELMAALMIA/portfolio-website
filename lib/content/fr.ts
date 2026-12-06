@@ -308,6 +308,27 @@ export const fr: Content = {
       verify: "Vérifier",
       expires: "Expire"
     },
+    terminal: {
+      eyebrow: "Terminal",
+      title: "Interroger le portfolio",
+      subtitle: "Une petite ligne de commande sur le même contenu que cette page. Tape help, ou touche une commande.",
+      inputLabel: "Saisir une commande",
+      welcome: "Bienvenue. Tape help pour voir ce que je sais répondre.",
+      unknown: "commande introuvable : {cmd}. Tape help.",
+      hire: "Autorisation accordée. Dis bonjour : {email}",
+      cvHint: "CV (PDF) : {url}",
+      commands: {
+        help: "liste les commandes",
+        whoami: "qui je suis",
+        experience: "où j’ai travaillé",
+        projects: "ce que j’ai construit",
+        skills: "avec quoi je travaille",
+        certs: "mes certifications",
+        contact: "comment me joindre",
+        cv: "où télécharger mon CV",
+        clear: "vider l’écran"
+      }
+    },
     recommendations: {
       eyebrow: "Recommandations",
       title: "Ce que disent ceux avec qui j’ai travaillé",
