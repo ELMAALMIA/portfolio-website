@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { ProjectShowcase } from "@/components/project-showcase";
+import { Recommendations } from "@/components/recommendations";
 import { MediumHighlights } from "@/components/medium-highlights";
 import { SkillRadar } from "@/components/skill-radar";
 import { Certifications } from "@/components/certifications";
@@ -18,6 +19,7 @@ export function HomePage() {
       <ProjectShowcase />
       <SkillRadar />
       <Certifications />
+      <Recommendations />
       <MediumHighlights />
       <EducationTimeline />
       <ContactSection />

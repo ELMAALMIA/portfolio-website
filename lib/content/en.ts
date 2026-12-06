@@ -231,6 +231,8 @@ export const en: Content = {
     "Designing a scalable Big Data architecture with Spring Boot and MongoDB sharding: cluster setup, data distribution and performance."
   ]),
   certifications: shared.certifications,
+  // Add real recommendations here, with the author's agreement: { author, role, quote, url? }.
+  recommendations: [],
   coreSkills: {
     Backend: shared.skills.backend,
     Frontend: shared.skills.frontend,
@@ -305,6 +307,12 @@ export const en: Content = {
       subtitle: "Credentials backing my Java, cloud and software engineering skills.",
       verify: "Verify",
       expires: "Expires"
+    },
+    recommendations: {
+      eyebrow: "Recommendations",
+      title: "What people I worked with say",
+      subtitle: "Words from colleagues and managers, shared with their agreement.",
+      source: "Read the original"
     },
     writing: {
       eyebrow: "Writing",

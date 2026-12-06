@@ -42,6 +42,15 @@ export interface Certification {
   skills: string[];
 }
 
+/** A real recommendation, shown only with the author's agreement. */
+export interface Recommendation {
+  author: string;
+  role: string;
+  quote: string;
+  /** where the original can be read, for example the LinkedIn recommendation */
+  url?: string;
+}
+
 export interface Education {
   degree: string;
   school: string;
@@ -61,6 +70,8 @@ export interface Content {
   projects: Project[];
   articles: Article[];
   certifications: Certification[];
+  /** the section is hidden while this list is empty */
+  recommendations: Recommendation[];
   coreSkills: Record<string, string[]>;
   technicalKnowledge: Record<string, string[]>;
   education: Education[];
@@ -102,6 +113,7 @@ export interface Content {
     };
     skills: { eyebrow: string; title: string; subtitle: string; core: string; knowledge: string };
     certifications: { eyebrow: string; title: string; subtitle: string; expires: string; verify: string };
+    recommendations: { eyebrow: string; title: string; subtitle: string; source: string };
     writing: { eyebrow: string; title: string; subtitle: string; views: string; reads: string; open: string };
     education: { eyebrow: string; title: string; languages: string; interests: string };
     contact: {
