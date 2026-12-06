@@ -83,6 +83,27 @@ test.describe("other addresses", () => {
     }
   });
 
+  test("the case study is served in both languages", async ({ page }) => {
+    await open(page, "/case-studies/java-for-everyone");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Java for Everyone");
+    await expect(page.getByRole("link", { name: /Open the live site/ })).toHaveAttribute("href", /java-for-everyone\.cloud/);
+
+    await page.getByRole("group", { name: "Language" }).getByRole("button", { name: "fr" }).click();
+    await expect(page).toHaveURL(/\/fr\/case-studies\/java-for-everyone$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("plateforme d’étude");
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute("href", /\/case-studies\/java-for-everyone$/);
+  });
+
+  test("the project card leads to the case study", async ({ page }) => {
+    await open(page, "/");
+    await page.getByRole("link", { name: "Read the case study" }).click();
+    await expect(page).toHaveURL(/\/case-studies\/java-for-everyone$/);
+    await page.getByRole("link", { name: "Back to the projects" }).click();
+    await expect(page).toHaveURL(/\/#projects$/);
+  });
+
   test("an unknown address gets the bilingual 404 page", async ({ page }) => {
     const response = await page.goto("/this-page-does-not-exist");
     expect(response?.status()).toBe(404);

@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useContent } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/types";
 import { motion } from "framer-motion";
-import { ExternalLink, Code2, Cpu, Layers } from "lucide-react";
+import { ArrowRight, ExternalLink, Code2, Cpu, Layers } from "lucide-react";
 
 const categoryConfig = {
   java: { color: "text-primary", border: "border-primary/20", bg: "bg-primary/5", icon: Code2 },
@@ -116,8 +117,17 @@ export function ProjectShowcase() {
               </ul>
 
               {/* Links */}
-              {project.links.length > 0 && (
+              {(project.links.length > 0 || project.caseStudy) && (
                 <div className="mt-4 flex flex-wrap gap-3 border-t border-slate-800/40 pt-4">
+                  {project.caseStudy && (
+                    <Link
+                      href={project.caseStudy.href}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white transition hover:text-primary"
+                    >
+                      {project.caseStudy.label}
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  )}
                   {project.links.map((link) => (
                     <a
                       key={link.href}

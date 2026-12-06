@@ -6,6 +6,16 @@ export const siteUrl = "https://ayoub.elmaalmi.com";
 
 export const homePaths: Record<Locale, string> = { en: "/", fr: "/fr" };
 
+/** Pages that exist once per language, each at its own address. */
+export const localizedPages = {
+  home: homePaths,
+  javaForEveryone: { en: "/case-studies/java-for-everyone", fr: "/fr/case-studies/java-for-everyone" } as Record<Locale, string>
+};
+
+/** The same page in the other languages, when pathname is one of the localized pages. */
+export const siblingsOf = (pathname: string): Record<Locale, string> | undefined =>
+  Object.values(localizedPages).find((paths) => Object.values(paths).includes(pathname));
+
 export const jobTitles: Record<Locale, string> = { en: "Software Engineer", fr: "Ingénieur Logiciel" };
 
 const titles: Record<Locale, string> = {
@@ -62,5 +72,17 @@ export function homeAlternates(locale: Locale): Metadata["alternates"] {
   return {
     canonical: homePaths[locale],
     languages: { en: homePaths.en, fr: homePaths.fr, "x-default": homePaths.en }
+  };
+}
+
+/** Metadata of an inner page that exists in both languages. */
+export function pageMetadata(locale: Locale, page: keyof typeof localizedPages, title: string, description: string): Metadata {
+  const paths = localizedPages[page];
+  return {
+    title,
+    description,
+    alternates: { canonical: paths[locale], languages: { en: paths.en, fr: paths.fr, "x-default": paths.en } },
+    openGraph: { ...siteMetadata(locale).openGraph, type: "article", url: `${siteUrl}${paths[locale]}`, title, description },
+    twitter: { ...siteMetadata(locale).twitter, title, description }
   };
 }

@@ -24,4 +24,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://ayoub.elmaalmi.com/case-studies/java-for-everyone</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayoub.elmaalmi.com/case-studies/java-for-everyone"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayoub.elmaalmi.com/fr/case-studies/java-for-everyone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayoub.elmaalmi.com/case-studies/java-for-everyone"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ayoub.elmaalmi.com/fr/case-studies/java-for-everyone</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ayoub.elmaalmi.com/case-studies/java-for-everyone"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ayoub.elmaalmi.com/fr/case-studies/java-for-everyone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ayoub.elmaalmi.com/case-studies/java-for-everyone"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

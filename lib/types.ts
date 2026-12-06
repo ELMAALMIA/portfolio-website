@@ -16,6 +16,8 @@ export interface Project {
   highlights: string[];
   tech: string[];
   links: { label: string; href: string }[];
+  /** longer write-up on this site (opens in the same tab) */
+  caseStudy?: { label: string; href: string };
   period?: string;
   category?: "java" | "kotlin" | "ai" | "fullstack";
 }

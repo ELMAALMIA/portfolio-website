@@ -31,6 +31,9 @@ export function FloatingNav() {
   // the CV page has its own toolbar
   if (pathname.startsWith("/cv")) return null;
 
+  // on other pages the sections are on the home page of the same language
+  const sectionHref = (id: string) => (Object.values(homePaths).includes(pathname) ? `#${id}` : `${homePaths[locale]}#${id}`);
+
   const labels: Record<(typeof sectionIds)[number], string> = {
     experience: ui.nav.experience,
     projects: ui.nav.projects,
@@ -61,7 +64,7 @@ export function FloatingNav() {
 
         <nav className="ml-auto hidden items-center gap-1 md:flex">
           {sectionIds.map((id) => (
-            <a key={id} href={`#${id}`} className="rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-800/40 hover:text-white">
+            <a key={id} href={sectionHref(id)} className="rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-400 transition hover:bg-slate-800/40 hover:text-white">
               {labels[id]}
             </a>
           ))}
@@ -83,7 +86,7 @@ export function FloatingNav() {
         {open && (
           <nav className="absolute right-3 top-14 flex w-44 flex-col gap-0.5 rounded-xl border border-slate-800/50 bg-slate-950/95 backdrop-blur-xl p-2 shadow-xl md:hidden">
             {sectionIds.map((id) => (
-              <a key={id} href={`#${id}`} className="rounded-md px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800/40 hover:text-white" onClick={() => setOpen(false)}>
+              <a key={id} href={sectionHref(id)} className="rounded-md px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-800/40 hover:text-white" onClick={() => setOpen(false)}>
                 {labels[id]}
               </a>
             ))}

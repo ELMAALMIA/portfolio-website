@@ -88,6 +88,7 @@ export const en: Content = {
       ],
       tech: shared.tech.javaForEveryone,
       links: [{ label: "Live site", href: shared.links.javaForEveryone }],
+      caseStudy: { label: "Read the case study", href: "/case-studies/java-for-everyone" },
       category: "java"
     },
     {

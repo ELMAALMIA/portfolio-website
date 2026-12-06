@@ -4,7 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { en } from "@/lib/content/en";
 import { fr } from "@/lib/content/fr";
-import { homePaths } from "@/lib/site-metadata";
+import { homePaths, siblingsOf } from "@/lib/site-metadata";
 import type { Content, Locale } from "@/lib/types";
 
 const contents: Record<Locale, Content> = { en, fr };
@@ -15,8 +15,6 @@ type LanguageValue = Content & { locale: Locale; setLocale: (locale: Locale) => 
 const LanguageContext = React.createContext<LanguageValue | null>(null);
 
 const isLocale = (value: string | null): value is Locale => value === "en" || value === "fr";
-
-const isHome = (pathname: string) => Object.values(homePaths).includes(pathname);
 
 function remember(locale: Locale) {
   try {
@@ -36,8 +34,8 @@ function remembered(): Locale | null {
 }
 
 /*
- * The home page has one address per language (/ and /fr), so that search engines
- * see both. Other pages (the CV) switch language in place.
+ * The home page and the case studies have one address per language (/ and /fr, ...),
+ * so that search engines see both. Other pages (the CV) switch language in place.
  */
 export function LanguageProvider({ initialLocale, children }: { initialLocale: Locale; children: React.ReactNode }) {
   const pathname = usePathname();
@@ -46,8 +44,9 @@ export function LanguageProvider({ initialLocale, children }: { initialLocale: L
   const setLocale = React.useCallback(
     (next: Locale) => {
       remember(next);
-      if (isHome(pathname)) {
-        if (pathname !== homePaths[next]) window.location.assign(homePaths[next] + window.location.hash);
+      const siblings = siblingsOf(pathname);
+      if (siblings) {
+        if (pathname !== siblings[next]) window.location.assign(siblings[next] + window.location.hash);
         return;
       }
       setState(next);
@@ -73,6 +72,8 @@ export function LanguageProvider({ initialLocale, children }: { initialLocale: L
       if (wanted === "fr") window.location.replace(homePaths.fr + window.location.hash);
       return;
     }
+    // a page with an address per language already is in the right language
+    if (siblingsOf(pathname)) return;
     if (wanted) setState(wanted);
   }, [pathname]);
 
