@@ -42,6 +42,10 @@ Dockerfile
 docker-compose.yml
 
 # Testing
+e2e
+playwright.config.ts
+test-results
+playwright-report
 coverage
 .nyc_output
 

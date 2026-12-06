@@ -287,6 +287,8 @@ export const en: Content = {
       eyebrow: "Projects",
       title: "Java backends, AI integrations and clean architecture",
       subtitle: "End-to-end projects: a live study platform, Spring Boot microservices, LLM orchestration, biometric authentication and developer tooling.",
+      all: "All",
+      filterLabel: "Filter projects",
       categories: { java: "Java/Spring", kotlin: "Kotlin", ai: "AI Integration", fullstack: "Full Stack" }
     },
     skills: {

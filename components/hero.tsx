@@ -1,22 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, ArrowUpRight, Download, Code2, FileText, BadgeCheck } from "lucide-react";
 import { HeroVisual } from "@/components/hero-visual";
 import { useContent } from "@/lib/i18n";
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-  }
-};
-
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
+/* Delay of each block's entrance. The blocks only slide: they are readable from the first frame. */
+const rise = (step: number) => ({ animationDelay: `${step * 0.07}s` });
 
 const outlineButton =
   "group inline-flex items-center gap-2 rounded-lg border border-slate-700/60 bg-slate-900/40 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:border-primary/40 hover:text-white";
@@ -27,14 +16,9 @@ export function Hero() {
 
   return (
     <section className="relative flex min-h-[92vh] flex-col justify-center overflow-hidden">
-      <motion.div
-        initial="hidden"
-        animate="show"
-        variants={container}
-        className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 pt-24 md:px-10 lg:pt-28"
-      >
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 pt-24 md:px-10 lg:pt-28">
         {/* Top badge */}
-        <motion.div variants={item} className="flex flex-wrap items-center gap-3">
+        <div style={rise(0)} className="rise-in flex flex-wrap items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
             <Code2 className="h-5 w-5 text-primary" />
           </div>
@@ -57,40 +41,40 @@ export function Hero() {
               </span>
             </a>
           )}
-        </motion.div>
+        </div>
 
         <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Left content */}
           <div className="flex flex-col gap-6">
-            <motion.h1 variants={item} className="font-heading text-4xl leading-[1.1] text-white md:text-5xl lg:text-[3.4rem]">
+            <h1 style={rise(1)} className="rise-in font-heading text-4xl leading-[1.1] text-white md:text-5xl lg:text-[3.4rem]">
               {ui.hero.title}
               <br />
               <span className="bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent">
                 {ui.hero.titleAccent}
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={item} className="text-lg leading-relaxed text-slate-300 md:text-xl">
+            <p style={rise(2)} className="rise-in text-lg leading-relaxed text-slate-300 md:text-xl">
               <span className="code-text text-primary/80">Spring Boot</span>
               {ui.hero.taglineFirst}
               <span className="code-text text-java-kotlin">Angular</span>
               {ui.hero.taglineMiddle}
               {ui.hero.taglineEnd}
-            </motion.p>
+            </p>
 
-            <motion.p variants={item} className="max-w-xl text-sm leading-relaxed text-slate-400">
+            <p style={rise(3)} className="rise-in max-w-xl text-sm leading-relaxed text-slate-400">
               {hero.summary}
-            </motion.p>
+            </p>
 
             {/* Contact pills */}
-            <motion.div variants={item} className="flex flex-wrap gap-3">
+            <div style={rise(4)} className="rise-in flex flex-wrap gap-3">
               <ContactPill icon={<Mail className="h-3.5 w-3.5" />} label={hero.contact.email} href={`mailto:${hero.contact.email}`} />
               <ContactPill icon={<Phone className="h-3.5 w-3.5" />} label={hero.contact.phone} href={`tel:${hero.contact.phone.replace(/\s/g, "")}`} />
               <ContactPill icon={<MapPin className="h-3.5 w-3.5" />} label={hero.contact.location} />
-            </motion.div>
+            </div>
 
             {/* Action buttons */}
-            <motion.div variants={item} className="flex flex-wrap gap-3">
+            <div style={rise(5)} className="rise-in flex flex-wrap gap-3">
               <a
                 href={hero.cvUrl}
                 download
@@ -109,31 +93,31 @@ export function Hero() {
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
-            </motion.div>
+            </div>
           </div>
 
           {/* Right visual */}
-          <motion.div variants={item} className="hidden lg:block">
+          <div style={rise(3)} className="rise-in hidden lg:block">
             <HeroVisual />
-          </motion.div>
+          </div>
 
           {/* Mobile fallback pills */}
-          <motion.div variants={item} className="flex flex-wrap gap-2 lg:hidden">
+          <div style={rise(6)} className="rise-in flex flex-wrap gap-2 lg:hidden">
             {["Java", "Spring Boot", "Angular", "PostgreSQL", "Docker", "REST APIs"].map((skill) => (
               <span key={skill} className="code-text rounded-md border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs text-primary">
                 {skill}
               </span>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Stat cards */}
-        <motion.div variants={item} className="grid w-full gap-4 md:grid-cols-3">
+        <div style={rise(7)} className="rise-in grid w-full gap-4 md:grid-cols-3">
           {ui.hero.stats.map((stat, index) => (
             <StatCard key={index} label={stat.label} value={stat.value} description={stat.description} />
           ))}
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
 
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 -z-10">

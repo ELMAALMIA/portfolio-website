@@ -2,6 +2,10 @@
 node_modules/
 
 
+# Browser tests
+test-results/
+playwright-report/
+
 # Build & output
 .next/
 out/

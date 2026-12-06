@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useContent } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import type { Project } from "@/lib/types";
 import { motion } from "framer-motion";
 import { ExternalLink, Code2, Cpu, Layers } from "lucide-react";
 
@@ -11,8 +14,19 @@ const categoryConfig = {
   fullstack: { color: "text-slate-400", border: "border-slate-700/40", bg: "bg-slate-800/30", icon: Layers }
 };
 
+type Category = keyof typeof categoryConfig;
+
+const categoryOf = (project: Project): Category => project.category ?? "fullstack";
+
 export function ProjectShowcase() {
   const { projects, ui } = useContent();
+  const [filter, setFilter] = useState<Category | "all">("all");
+
+  // only offer the categories that have at least one project
+  const filters = (Object.keys(categoryConfig) as Category[])
+    .map((id) => ({ id, label: ui.projects.categories[id], count: projects.filter((p) => categoryOf(p) === id).length }))
+    .filter((option) => option.count > 0);
+  const shown = filter === "all" ? projects : projects.filter((p) => categoryOf(p) === filter);
 
   return (
     <section id="projects" className="mx-auto mt-24 w-full max-w-5xl px-6 md:px-8">
@@ -24,15 +38,34 @@ export function ProjectShowcase() {
         <p className="max-w-2xl text-sm text-slate-400">{ui.projects.subtitle}</p>
       </header>
 
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label={ui.projects.filterLabel}>
+        {[{ id: "all" as const, label: ui.projects.all, count: projects.length }, ...filters].map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            onClick={() => setFilter(option.id)}
+            aria-pressed={filter === option.id}
+            className={cn(
+              "code-text rounded-lg border px-3 py-1.5 text-xs transition",
+              filter === option.id
+                ? "border-primary/40 bg-primary/15 text-primary"
+                : "border-slate-800/60 bg-slate-900/40 text-slate-400 hover:text-white"
+            )}
+          >
+            {option.label} <span className="opacity-60">{option.count}</span>
+          </button>
+        ))}
+      </div>
+
       <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((project, index) => {
-          const category = project.category || "fullstack";
+        {shown.map((project, index) => {
+          const category = categoryOf(project);
           const cat = categoryConfig[category];
           const CatIcon = cat.icon;
 
           return (
             <motion.article
-              key={index}
+              key={project.title}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}

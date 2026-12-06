@@ -94,6 +94,8 @@ export interface Content {
       eyebrow: string;
       title: string;
       subtitle: string;
+      all: string;
+      filterLabel: string;
       categories: Record<"java" | "kotlin" | "ai" | "fullstack", string>;
     };
     skills: { eyebrow: string; title: string; subtitle: string; core: string; knowledge: string };
