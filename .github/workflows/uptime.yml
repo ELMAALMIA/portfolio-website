@@ -1,0 +1,39 @@
+name: Uptime
+
+# Every 30 minutes: is the live site answering, and is its certificate still valid for a while?
+# When something is wrong the run fails, and GitHub sends an e-mail to the repository owner.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pages answer with the right content
+        run: |
+          set -u
+          fail=0
+          check() {
+            # $1 = path, $2 = text that must be in the page
+            body=$(curl -fsS --retry 3 --retry-delay 10 --max-time 20 "https://ayoub.elmaalmi.com$1") || { echo "::error::$1 does not answer"; fail=1; return; }
+            echo "$body" | grep -q "$2" || { echo "::error::$1 answers but \"$2\" is missing"; fail=1; return; }
+            echo "ok $1"
+          }
+          check "/" "Software Engineer"
+          check "/fr" "Ingénieur Logiciel"
+          check "/cv" "Ayoub"
+          exit $fail
+      - name: Certificate is valid for at least 14 more days
+        run: |
+          if ! echo | openssl s_client -servername ayoub.elmaalmi.com -connect ayoub.elmaalmi.com:443 2>/dev/null \
+               | openssl x509 -noout -checkend $((14*24*3600)); then
+            echo "::error::the certificate of ayoub.elmaalmi.com expires in less than 14 days"
+            exit 1
+          fi
+          echo "certificate ok"
